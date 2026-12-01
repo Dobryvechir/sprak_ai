@@ -1,0 +1,8 @@
+# python -m pip install -r requirements.txt
+ctranslate2>=4.4.0         # inference engine (CPU int8 / CUDA float16)
+transformers>=4.40.0       # NLLB tokenizer (+ model conversion in download_model.py)
+sentencepiece>=0.2.0       # NLLB tokenizer model
+protobuf>=4.25.0
+huggingface_hub>=0.23.0    # model download
+# Only needed by download_model.py when converting from Hugging Face (not with --from-dir):
+torch                      # CPU build is enough
