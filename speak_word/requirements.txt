@@ -1,0 +1,5 @@
+# Offline neural text-to-speech (ONNX). Bundles espeak-ng data and the Hebrew diacritizer.
+piper-tts>=1.8.0
+# Pure pip MP3 encoder (LAME) - no ffmpeg needed.
+lameenc>=1.9.0
+numpy>=1.26

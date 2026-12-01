@@ -1,0 +1,7 @@
+# ONE-TIME dependencies for setup_models.py (download + convert models to CTranslate2).
+# CPU-only PyTorch is enough and much smaller than the CUDA build:
+#   python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+#   python -m pip install -r requirements-setup.txt
+-r requirements.txt
+torch>=2.2                 # install from the CPU index above first
+accelerate>=0.30.0         # low_cpu_mem_usage loading of large checkpoints

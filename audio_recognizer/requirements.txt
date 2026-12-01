@@ -1,0 +1,8 @@
+# Runtime (offline) dependencies of norsk_audio_recognizer.py
+# Install:  python -m pip install -r requirements.txt
+faster-whisper>=1.1.0      # Whisper on CTranslate2 + bundled Silero VAD (no extra download)
+ctranslate2>=4.4.0         # inference engine for both Whisper and NLLB (CPU int8 / CUDA float16)
+transformers>=4.40.0       # only the NLLB tokenizer is used at run time (torch NOT needed here)
+sentencepiece>=0.2.0       # NLLB tokenizer model
+protobuf>=4.25.0           # needed by some tokenizer conversions
+huggingface_hub>=0.23.0    # model cache handling (runs in offline mode)

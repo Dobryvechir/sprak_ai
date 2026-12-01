@@ -1,0 +1,3 @@
+# OPTIONAL: Argos Translate backend (--translator argos). Pulls in stanza and torch (large).
+# Quality nb->uk is lower than NLLB because it pivots through English.
+argostranslate>=1.9.6
