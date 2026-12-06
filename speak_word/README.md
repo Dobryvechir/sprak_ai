@@ -5,7 +5,7 @@ for every supported language, records all distinct words (lower-case, sorted alp
 into `<fileName>_<lang>.mp3` with word timings in `<fileName>_<lang>.json`, then merges
 everything into `<fileName>_whole.json`.
 
-Supported language codes: `nb nn en uk ru pl de fr it es pt bg da sv el he cs`.
+Supported language codes: `nb nn en uk ru pl de fr it es pt bg da sv el he cs ro hu lt lv et fi`.
 
 ## Setup (once, needs internet)
 

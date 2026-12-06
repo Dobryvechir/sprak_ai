@@ -31,7 +31,8 @@ VERIFY_WORDS = {
     "nb": "hei", "nn": "hei", "en": "hello", "uk": "привіт", "ru": "привет",
     "pl": "cześć", "de": "hallo", "fr": "bonjour", "it": "ciao", "es": "hola",
     "pt": "olá", "bg": "здравей", "da": "hej", "sv": "hej", "el": "γεια",
-    "he": "שלום", "cs": "ahoj",
+    "he": "שלום", "cs": "ahoj", "ro": "bună", "hu": "szia", "lt": "labas", "lv": "sveiki",
+    "et": "tere", "fi": "hei",
 }
 
 
@@ -65,7 +66,7 @@ def download_voice(voice: str, force: bool) -> None:
 
 
 def verify(langs) -> bool:
-    from piper import PiperVoice
+    from piper_tts import PiperVoice
 
     ok = True
     for lang in langs:

@@ -5,7 +5,8 @@ converts it to CTranslate2 (int8) so that translator.py can run fully offline af
 
 NLLB-200 is a single multilingual model, so one download covers every pair of the supported languages:
 Norwegian, English, Ukrainian, German, Polish, Hebrew, Greek, Italian, French, Spanish, Danish, Swedish,
-Czech, Bulgarian, Russian, Portuguese.
+Czech, Bulgarian, Russian, Portuguese, Norwegian Nynorsk, Romanian, Hungarian, Lithuanian, Latvian,
+Estonian, Finnish.
 
   python download_model.py                    # nllb-200-distilled-1.3B (default, good quality / speed)
   python download_model.py --size 600M        # smaller, faster, lower quality

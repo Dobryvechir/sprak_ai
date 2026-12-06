@@ -143,6 +143,7 @@ _ARTICLES = {
     "it": "il|lo|la|i|gli|le|l'|l’|un|uno|una|un'", "pt": "o|a|os|as|um|uma",
     "el": "ο|η|το|οι|τα|ένας|μία|μια|ένα", "he": "", "da": "en|et|at", "sv": "en|ett|att",
     "bg": "", "cs": "", "pl": "", "ru": "", "uk": "", "nb": "en|ei|et|å",
+    "nn": "ein|ei|eit|å", "ro": "un|o", "hu": "a|az|egy", "lt": "", "lv": "", "et": "", "fi": "",
 }
 
 

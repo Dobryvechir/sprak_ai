@@ -39,6 +39,13 @@ LANGUAGES = {
     "bg": ("Bulgarian", "bul_Cyrl"),
     "ru": ("Russian", "rus_Cyrl"),
     "pt": ("Portuguese", "por_Latn"),
+    "nn": ("Norwegian Nynorsk", "nno_Latn"),
+    "ro": ("Romanian", "ron_Latn"),
+    "hu": ("Hungarian", "hun_Latn"),
+    "lt": ("Lithuanian", "lit_Latn"),
+    "lv": ("Latvian", "lvs_Latn"),
+    "et": ("Estonian", "est_Latn"),
+    "fi": ("Finnish", "fin_Latn"),
 }
 
 # Extra spellings accepted on the command line -> JSON key.
@@ -48,6 +55,8 @@ _ALIASES = {
     "gr": "el", "ell": "el", "ita": "it", "fra": "fr", "fre": "fr", "spa": "es", "dan": "da", "dk": "da",
     "swe": "sv", "se": "sv", "ces": "cs", "cze": "cs", "cz": "cs", "bul": "bg", "rus": "ru", "por": "pt",
     "portugese": "pt", "portugeses": "pt",
+    "nno": "nn", "nynorsk": "nn", "ron": "ro", "rum": "ro", "mo": "ro", "hun": "hu", "lit": "lt",
+    "lav": "lv", "lvs": "lv", "est": "et", "fin": "fi", "suomi": "fi",
 }
 
 

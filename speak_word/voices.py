@@ -30,6 +30,12 @@ LANGUAGE_VOICES = {
     "el": "el_GR-rapunzelina-medium",   # Greek
     "he": "he_IL-saspeech-medium",      # Hebrew
     "cs": "cs_CZ-jirka-medium",         # Czech
+    "ro": "ro_RO-mihai-medium",         # Romanian
+    "hu": "hu_HU-anna-medium",          # Hungarian
+    "lt": "lt_LT-ingute-medium",        # Lithuanian
+    "lv": "lv_LV-aivars-medium",        # Latvian
+    "et": "et_EE-news-medium",          # Estonian
+    "fi": "fi_FI-harri-medium",         # Finnish
 }
 
 SUPPORTED_LANGUAGES = list(LANGUAGE_VOICES)

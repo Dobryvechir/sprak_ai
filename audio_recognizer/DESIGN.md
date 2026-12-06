@@ -41,7 +41,7 @@ Rules enforced by the app (violations → import error):
   where one audio piece holds two sentences).
 * `end_ms`: optional per item (`null` allowed → app uses next start / audio end); if given, **> start**.
 * `sentences.<lang>`: list of strings; language keys must be ones the app knows (`languageNames` in
-  `lib/l10n/l10n.dart`: nb, nn, uk, en, ru, pl, de, fr, es, it, pt, sv, da, cs, bg, el, he).
+  `lib/l10n/l10n.dart`: nb, nn, uk, en, ru, pl, de, fr, es, it, pt, sv, da, cs, bg, el, he, ro, hu, lt, lv, et, fi).
   Shorter lists are padded with `''`; the audio language must have text for at least one timed sentence,
   and must not have more non-empty lines than there are timings.
 * Note: in the sample, `sentences.uk` has 491 items vs 494 `nb` — the app tolerates this (pads), our

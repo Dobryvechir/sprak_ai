@@ -8,7 +8,8 @@ translator.py - offline sentence-by-sentence translation of the "sentences" of a
   python translator.py example.json nb en
   python translator.py example.json Norwegian German --force
 
-Languages may be given as JSON keys (nb, en, uk, de, pl, he, el, it, fr, es, da, sv, cs, bg, ru, pt) or
+Languages may be given as JSON keys (nb, en, uk, de, pl, he, el, it, fr, es, da, sv, cs, bg, ru, pt,
+nn, ro, hu, lt, lv, et, fi) or
 English names (Norwegian, English, ...). The translation is written to "sentences"/<target key>.
 
 If the target language already exists in the file and --force is not given, the program stops.

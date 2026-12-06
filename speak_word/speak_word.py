@@ -82,6 +82,12 @@ ALPHABETS = {
     "bg": "абвгдежзийклмнопрстуфхцчшщъьюя",
     "el": "αβγδεζηθικλμνξοπρσςτυφχψω",
     "he": "אבגדהוזחטיכךלמםנןסעפףצץקרשת",
+    "ro": "aăâbcdefghiîjklmnopqrsștțuvwxyz",
+    "hu": "abcdefghijklmnoöőpqrstuüűvwxyz",
+    "lt": "aąbcčdeęėfghiįyjklmnoprsštuųūvzž",
+    "lv": "aābcčdeēfgģhiījkķlļmnņoprsštuūvzž",
+    "et": "abcdefghijklmnopqrsšzžtuvwõäöüxy",
+    "fi": _LATIN + "åäö",
 }
 # letters that share a rank (primary level) with another letter
 _SAME_RANK = {"ς": "σ", "ך": "כ", "ם": "מ", "ן": "נ", "ף": "פ", "ץ": "צ"}
@@ -172,7 +178,7 @@ def load_voice(lang):
     """Load (and cache) the Piper voice of a language."""
     voice_name = LANGUAGE_VOICES[lang]
     if voice_name not in _voice_cache:
-        from piper import PiperVoice
+        from piper_tts import PiperVoice
 
         model, config = voice_model_path(voice_name), voice_config_path(voice_name)
         if not model.exists() or not config.exists():

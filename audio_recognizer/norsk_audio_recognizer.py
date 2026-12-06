@@ -59,6 +59,7 @@ NLLB_CODES = {
     "uk": "ukr_Cyrl", "en": "eng_Latn", "ru": "rus_Cyrl", "pl": "pol_Latn", "de": "deu_Latn",
     "fr": "fra_Latn", "es": "spa_Latn", "it": "ita_Latn", "pt": "por_Latn", "sv": "swe_Latn",
     "da": "dan_Latn", "cs": "ces_Latn", "bg": "bul_Cyrl", "el": "ell_Grek", "he": "heb_Hebr",
+    "ro": "ron_Latn", "hu": "hun_Latn", "lt": "lit_Latn", "lv": "lvs_Latn", "et": "est_Latn", "fi": "fin_Latn",
 }
 
 # Words ending with "." that do NOT end a Norwegian sentence (compared lower-case, without quotes).
@@ -239,6 +240,23 @@ def resolve_device(device: str, compute_type: str) -> tuple[str, str]:
     return device, compute_type
 
 
+def load_wav_16k_mono(wav: Path):
+    """Reads the 16 kHz mono s16le WAV made by ffmpeg into a float32 numpy array in [-1, 1].
+
+    Passing an array instead of a path keeps faster-whisper from decoding via PyAV, whose API changes
+    between versions (e.g. faster-whisper 1.2.1 + PyAV >= 15: "unexpected keyword 'metadata_errors'").
+    """
+    import wave
+    import numpy as np  # installed with faster-whisper / ctranslate2
+
+    with wave.open(str(wav), "rb") as w:
+        if w.getnchannels() != 1 or w.getframerate() != 16000 or w.getsampwidth() != 2:
+            raise ValueError(f"{wav}: expected 16 kHz mono 16-bit PCM, got {w.getnchannels()} ch, "
+                             f"{w.getframerate()} Hz, {8 * w.getsampwidth()} bit")
+        pcm = w.readframes(w.getnframes())
+    return np.frombuffer(pcm, dtype="<i2").astype(np.float32) / 32768.0
+
+
 def transcribe(wav: Path, args: argparse.Namespace, duration_ms: int) -> dict:
     """Runs faster-whisper. Returns a JSON-serialisable dict with segments and words (seconds)."""
     from faster_whisper import WhisperModel  # lazy import
@@ -258,7 +276,7 @@ def transcribe(wav: Path, args: argparse.Namespace, duration_ms: int) -> dict:
 
     vad_params = dict(min_silence_duration_ms=args.vad_min_silence_ms, speech_pad_ms=200)
     segments_iter, info = model.transcribe(
-        str(wav),
+        load_wav_16k_mono(wav),
         language=args.whisper_lang,
         task="transcribe",
         beam_size=args.beam_size,
