@@ -1,6 +1,6 @@
 # speak_word
 
-Offline word recorder: reads `sentences` from a JSON file (format as `example.json`) and,
+Offline word recorder: reads `sentences` and `word_translations` (if present) from a JSON file (format as `example.json`) and,
 for every supported language, records all distinct words (lower-case, sorted alphabetically)
 into `<fileName>_<lang>.mp3` with word timings in `<fileName>_<lang>.json`, then merges
 everything into `<fileName>_whole.json`.

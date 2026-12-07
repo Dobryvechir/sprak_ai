@@ -1,11 +1,18 @@
 """Record every distinct word of a sentences JSON file into per-language MP3 files (offline).
 
-Input JSON (see example.json) - only the "sentences" key is used:
-    {"sentences": {"nb": ["Sentence one.", ...], "uk": [...], ...}, ...}
+Input JSON (see example.json) - the "sentences" and (optional)
+"word_translations" keys are used:
+    {"sentences": {"nb": ["Sentence one.", ...], "uk": [...], ...},
+     "word_translations": {"nb_uk": {"<nb word>": "<uk word>, <uk word>", ...}, ...},
+     ...}
+In "word_translations" a section "<a>_<b>" (e.g. "nb_uk") maps words of
+language <a> (the keys) to comma-separated words of language <b> (the values).
+Text in parentheses inside a value, e.g. "(particle)", is treated as a comment.
 
-For every supported language present in "sentences":
-  * all words of all sentences are collected, lower-cased, de-duplicated and
-    sorted alphabetically (using the alphabet of that language),
+For every supported language present in "sentences" or "word_translations":
+  * all words of all sentences and translations are collected together,
+    lower-cased, de-duplicated and sorted alphabetically (using the alphabet
+    of that language),
   * every word is spoken (Piper TTS, offline) into <fileName>_<lang>.mp3,
     separated by a pause (default 0.5 s, minimum 0.3 s),
   * <fileName>_<lang>.json is written:
@@ -59,6 +66,43 @@ def extract_words(sentences):
         for match in _WORD_RE.finditer(text):
             words.add(match.group(0).lower())
     return words
+
+
+_PARENTHESES_RE = re.compile(r"\([^()]*\)")
+
+
+def as_text_list(value):
+    """A string or a (nested) list of strings -> flat list of strings."""
+    if isinstance(value, str):
+        return [value]
+    if isinstance(value, list):
+        return [text for item in value for text in as_text_list(item)]
+    return []
+
+
+def collect_texts(data):
+    """{lang: [text, ...]} from "sentences" and "word_translations" of the input JSON."""
+    texts = {}
+    sentences = data.get("sentences")
+    if isinstance(sentences, dict):
+        for lang, values in sentences.items():
+            texts.setdefault(lang, []).extend(as_text_list(values))
+
+    translations = data.get("word_translations")
+    if isinstance(translations, dict):
+        for pair, mapping in translations.items():
+            langs = pair.split("_")
+            if len(langs) != 2 or not all(langs) or not isinstance(mapping, dict):
+                print(f"Skipping word_translations section '{pair}' (expected '<lang>_<lang>' object)")
+                continue
+            src, dst = langs
+            src_texts = texts.setdefault(src, [])
+            dst_texts = texts.setdefault(dst, [])
+            for word, translation in mapping.items():
+                src_texts.append(word)
+                for text in as_text_list(translation):
+                    dst_texts.append(_PARENTHESES_RE.sub(" ", text))
+    return texts
 
 
 # Alphabet order per language (letters not listed are sorted by their base letter,
@@ -267,9 +311,9 @@ def main():
 
     with open(args.input, encoding="utf-8-sig") as f:
         original = json.load(f)
-    sentences = original.get("sentences")
-    if not isinstance(sentences, dict):
-        print("error: input JSON has no 'sentences' object", file=sys.stderr)
+    texts = collect_texts(original)
+    if not texts:
+        print("error: input JSON has no 'sentences' or 'word_translations' object", file=sys.stderr)
         return 1
 
     out_dir = args.out_dir or args.input.resolve().parent
@@ -277,19 +321,16 @@ def main():
     stem = args.input.stem
 
     wanted = args.langs or SUPPORTED_LANGUAGES
-    for lang in sentences:
+    for lang in texts:
         if lang not in SUPPORTED_LANGUAGES:
             print(f"Skipping unsupported language code '{lang}'")
 
     created = []
     failed = []
     for lang in wanted:
-        if lang not in sentences:
+        if lang not in texts:
             continue
-        values = sentences[lang]
-        if isinstance(values, str):
-            values = [values]
-        words = sorted(extract_words(values), key=make_sort_key(lang))
+        words = sorted(extract_words(texts[lang]), key=make_sort_key(lang))
         if not words:
             print(f"[{lang}] no words found, skipped")
             continue
